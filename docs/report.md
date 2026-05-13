@@ -183,30 +183,7 @@ dawała IoU ~0.66 i rozmyte kontury czajnika. Dodanie Fourier features
 (6 częstotliwości, 8 warstw, 481k parametrów) poprawiło IoU do ~0.75
 i wyrysowało ostrzejsze detale (dzióbek, rączka).
 
-### 7.5. Point clouds zamiast meshów w wizualizacji
-
-Pierwsze wizualizacje renderowały chmury punktów (kropki). Wynik wyglądał
-jak rozproszony szum, nie jak transformacja siatki. PDF wymaga
-"wizualizacji siatki" - zamiana na rendering trójkątów z cieniowaniem
-(PyVista smooth shading) dała czytelne, profesjonalne obrazki.
-
-## 8. Ograniczenia
-
-- Pola wektorowe są trenowane per-obiekt (jedno pole na parę
-  source-target). Nie ma uniwersalnego pola "dowolny obiekt -> czajnik".
-  Generalizacja na Asian Dragon działa, ale jest efektem ubocznym, nie
-  celem architektury.
-- Interpolacja liniowa `p + t x delta` nie gwarantuje dyfeomorfizmu -
-  pośrednie kroki mogą mieć self-intersections. Neural ODE dałoby
-  gładsze przejścia, ale kosztem wielokrotnie dłuższego treningu.
-- Ewaluacja IoU/Dice oparta na point-based voxelization (ball query)
-  jest przybliżeniem - nie mierzy prawdziwej objętości bryły, tylko
-  gęstość punktów na powierzchni.
-- PyTorch3D nie działa na MPS (Apple Silicon) - Chamfer Distance
-  zaimplementowany ręcznie przez `torch.cdist`. Dla >10k punktów
-  zużywa O(NxM) pamięci.
-
-## 9. Reprodukcja
+## 8. Reprodukcja
 
 ```bash
 # setup
